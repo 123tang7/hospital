@@ -862,6 +862,13 @@ void MainWindow::addPatient()
         m_patientModel->revertAll();
         return;
     }
+
+    // 清掉查询条件再刷新：否则新记录会被过滤条件挡在列表外，看起来像“没写进去”
+    if (!m_patientModel->filter().isEmpty()) {
+        m_keywordEdit->clear();
+        m_fieldCombo->setCurrentIndex(0);
+        m_patientModel->setFilter(QString());
+    }
     m_patientModel->select();
     updateStatusBar();
 
