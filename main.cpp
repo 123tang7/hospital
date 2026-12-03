@@ -25,3 +25,4 @@ int main(int argc, char *argv[])
     return QApplication::exec();
 }
 //显示、查询、删除
+//添加、修改
