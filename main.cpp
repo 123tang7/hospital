@@ -24,3 +24,4 @@ int main(int argc, char *argv[])
     window.show();
     return QApplication::exec();
 }
+//显示、查询、删除
